@@ -556,6 +556,10 @@ img {
     .what-i-do-grid-container {
         grid-template-columns: repeat(1, minmax(0, 1fr)); /* 1 column for mobile */
     }
+
+    .portfolio-grid {
+        grid-template-columns: repeat(1, 1fr); /* 1 column for portfolio on mobile */
+    }
 }
 
 /* Added media query for about section layout */
@@ -579,6 +583,9 @@ img {
     }
     .what-i-do-grid-container {
         grid-template-columns: repeat(2, minmax(0, 1fr)); /* 2 columns for tablet */
+    }
+    .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 columns for portfolio on tablet */
     }
 }
 
@@ -606,6 +613,41 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Reusable Page Header Section (for Portfolio, About, Contact pages) */
+.page-header-section {
+    padding-top: 3rem; /* Reduced top padding */
+    padding-bottom: 2rem; /* Reduced bottom padding */
+    text-align: center;
+    border-bottom: 1px solid var(--dark-theme-border); /* Optional: adds a subtle separator */
+    margin-bottom: 3rem; /* Space before the main page content starts */
+}
+
+.page-header-section .page-title {
+    font-size: 2.75rem; /* Larger font size, e.g., 44px */
+    font-weight: 700; /* Bold */
+    /* color: var(--dark-theme-text-primary); */ /* Overridden by gradient */
+    margin-top: 0; /* Reset margin */
+    margin-bottom: 0.75rem; /* Space below title */
+    line-height: 1.2;
+    /* Apply gradient and shadow like hero-title */
+    background: linear-gradient(120deg, hsl(0, 0%, 100%) 30%, hsl(244, 37%, 80%) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent; /* Fallback */
+    text-shadow: 0px 2px 4px hsla(0, 0%, 0%, 0.2); /* Subtle shadow */
+}
+
+.page-header-section .page-subtitle {
+    font-size: 1.1rem; /* e.g., 18px */
+    color: var(--dark-theme-text-primary);
+    margin-top: 0;
+    margin-bottom: 0; /* Reset margin, section handles bottom spacing */
+    max-width: 700px; /* Constrain subtitle width for readability */
+    margin-left: auto;
+    margin-right: auto;
+}
+
 /* Portfolio Page Specific Styles */
 .page-container { /* General container for page content below header */
     max-width: 1200px;
@@ -619,7 +661,7 @@ html {
 #about-page-content .page-title,
 #contact-page-content .page-title {
     color: var(--foreground);
-    padding-top: 80px; /* Increased padding to push title below fixed header */
+    /* padding-top: 80px; */ /* Will be handled by .page-header-section */
     margin-bottom: 1rem;
 }
 
@@ -631,7 +673,7 @@ html {
 
 .portfolio-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); /* Adjusted minmax for better fit with new style */
+    grid-template-columns: repeat(2, 1fr); /* Default to 2 columns */
     gap: 2rem;
     margin-top: 2rem;
 }
@@ -684,7 +726,7 @@ html {
 
 .portfolio-description {
     font-size: 0.875rem; /* 14px */
-    color: hsl(0, 0%, 90%); /* Lighter than muted-foreground for better readability on gradient */
+    color: var(--dark-theme-text-primary);
     line-height: 1.5;
     margin-bottom: 1rem; /* 16px */
     display: -webkit-box;
@@ -747,7 +789,6 @@ html {
     transform: translateX(3px); /* Slight movement on hover */
 }
 
-
 /* Styles for the About Me Snippet on Homepage */
 .about-snippet .about-content {
     display: flex;
@@ -779,7 +820,7 @@ html {
 
 .about-snippet .about-text p {
     font-size: 1.1em;
-    color: var(--dark-theme-text-secondary);
+    color: var(--dark-theme-text-primary);
     margin-bottom: 20px;
     line-height: 1.7;
 }
@@ -845,8 +886,404 @@ html {
     border: 1px solid var(--dark-theme-text-primary);
 }
 
-.btn-secondary-card-action:hover {
-    background-color: var(--dark-theme-text-primary);
+/* About Page Specific Styles */
+
+/* General section title with underline */
+.section-title-underline {
+    font-size: 2rem; /* Adjust as needed, e.g., 32px */
+    font-weight: 700;
+    color: var(--dark-theme-text-primary);
+    margin-bottom: 2.5rem; /* Space below title */
+    text-align: center;
+    position: relative;
+    padding-bottom: 0.75rem; /* Space for the underline */
+}
+
+.section-title-underline::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 0;
+    width: 60px; /* Width of the underline */
+    height: 3px; /* Thickness of the underline */
+    background-color: var(--accent-color);
+    border-radius: 2px;
+}
+
+/* About Intro Section */
+.about-intro-section {
+    display: flex;
+    align-items: center;
+    gap: 2rem; /* Space between image and text */
+    margin-bottom: 4rem; /* Space before next section */
+    padding: 2rem 0; /* Some vertical padding */
+}
+
+.about-profile-image {
+    width: 250px; /* Adjust size as needed */
+    height: 250px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid var(--dark-theme-card-bg); /* Subtle border */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.about-intro-text {
+    flex: 1; /* Allows text to take remaining space */
+}
+
+.about-intro-text p {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: var(--dark-theme-text-primary);
+    margin-bottom: 1.5rem;
+}
+
+.about-intro-text p:last-child {
+    margin-bottom: 0;
+}
+
+/* Philosophy Section */
+.philosophy-section {
+    margin-bottom: 4rem; /* Space before next section */
+}
+
+.philosophy-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* Two columns */
+    gap: 2rem; /* Space between cards */
+}
+
+.philosophy-card {
+    background-color: var(--dark-theme-card-bg);
+    padding: 2rem; /* Generous padding */
+    border-radius: var(--radius);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    text-align: left; /* Align text to the left within cards */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.philosophy-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.philosophy-card svg.lucide-icon {
+    width: 2.5rem; /* Larger icon size */
+    height: 2.5rem;
+    color: var(--accent-color);
+    margin-bottom: 1rem;
+    /* Icons are aligned left by default in flex/block context */
+}
+
+.philosophy-card h3 {
+    font-size: 1.5rem; /* Larger title */
+    font-weight: 600;
+    color: var(--dark-theme-text-primary);
+    margin-bottom: 0.75rem;
+    text-align: left;
+}
+
+.philosophy-card p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--dark-theme-text-primary);
+    margin: 0;
+}
+
+/* Tech Stack Section */
+.tech-stack-section {
+    margin-bottom: 3rem;
+}
+
+.tech-stack-subtitle {
+    text-align: center;
+    color: var(--dark-theme-text-primary);
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+}
+
+.tech-skills-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem; /* Space between tags */
+}
+
+.skill-tag {
+    background-color: var(--primary-color); /* Using blueprint primary */
+    color: var(--dark-theme-text-primary);
+    padding: 0.6rem 1.2rem;
+    border-radius: var(--radius);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: background-color 0.3s ease;
+}
+
+.skill-tag:hover {
+    background-color: var(--accent-color); /* Using blueprint accent on hover */
     color: var(--dark-theme-bg);
-    border-color: var(--dark-theme-text-primary);
+}
+
+/* Responsive adjustments for About Page */
+@media (max-width: 900px) { /* Tablet and smaller */
+    .about-intro-section {
+        flex-direction: column; /* Stack image and text */
+        text-align: center;
+    }
+
+    .about-profile-image {
+        width: 200px;
+        height: 200px;
+        margin-bottom: 1rem;
+    }
+
+    .philosophy-grid {
+        grid-template-columns: 1fr; /* Single column for philosophy cards */
+    }
+
+    .philosophy-card h3,
+    .philosophy-card svg.lucide-icon {
+        text-align: center; /* Center icon and title in single column */
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .philosophy-card p {
+        text-align: center;
+    }
+}
+
+@media (max-width: 768px) { /* Mobile */
+    .about-profile-image {
+        width: 180px;
+        height: 180px;
+    }
+
+    .section-title-underline {
+        font-size: 1.75rem;
+    }
+
+    .philosophy-card h3 {
+        font-size: 1.3rem;
+    }
+
+    .skill-tag {
+        padding: 0.5rem 1rem;
+        font-size: 0.85rem;
+    }
+
+    .what-i-do-grid-container {
+        grid-template-columns: repeat(1, minmax(0, 1fr)); /* 1 column for mobile */
+    }
+    .portfolio-grid {
+        grid-template-columns: repeat(1, 1fr); /* 1 column for portfolio on mobile */
+    }
+
+    .portfolio-card-featured {
+        grid-column: span 1; /* Featured card takes 1 column on mobile */
+    }
+}
+
+/* Contact Page Specific Styles */
+.contact-layout {
+    display: flex;
+    flex-wrap: wrap; /* Allow wrapping on smaller screens */
+    gap: 3rem; /* Space between form and info columns */
+    padding-top: 2rem; /* Add some space from page header */
+}
+
+.contact-form-column {
+    flex: 1; /* Adjusted flex ratio - aiming for more equal width with info column */
+    min-width: 300px; /* Minimum width before wrapping */
+    /* display: flex; */ /* REVERTING: To center the form wrapper within the column */
+    /* justify-content: center; */ /* REVERTING: Horizontally center the wrapper */
+    /* align-items: flex-start; */ /* REVERTING: Align wrapper to the top, if column is taller */
+}
+
+.contact-form-wrapper {
+    background-color: var(--dark-theme-card-bg);
+    padding: 2.5rem;
+    border-radius: var(--radius);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    /* margin-left: auto; */ /* To center a max-width wrapper */
+    /* margin-right: auto; */ 
+}
+
+.contact-info-column {
+    flex: 1; /* Aiming for more equal width with form column */
+    min-width: 300px; /* Minimum width before wrapping */
+    padding-top: 0.5rem; 
+}
+
+.contact-section-title {
+    font-size: 1.75rem; /* e.g., 28px */
+    font-weight: 600;
+    color: var(--dark-theme-text-primary);
+    margin-bottom: 1.5rem;
+}
+
+.contact-form-wrapper .contact-section-title.form-title {
+    text-align: center; /* Center "Send a Message" title */
+    margin-bottom: 2rem; /* More space below this title */
+}
+
+.contact-info-column .contact-section-title.info-title {
+    text-align: left; /* Ensure titles in right column are left-aligned */
+}
+
+.contact-info-intro {
+    color: var(--dark-theme-text-secondary);
+    margin-bottom: 1.5rem; /* Adjusted spacing */
+    line-height: 1.6;
+    text-align: left; /* Ensure intro text is left aligned */
+}
+
+/* Form Styling */
+#contact-form {
+    /* Try to explicitly center the form block itself */
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 450px; /* Adjust as needed - this provides a fixed max width for the form content area */ 
+                               /* This might be a better way to control the perceived width and centering */
+}
+
+#contact-form .form-group {
+    margin-bottom: 1.5rem;
+}
+
+#contact-form label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: var(--dark-theme-text-secondary);
+}
+
+#contact-form input[type="text"],
+#contact-form input[type="email"],
+#contact-form textarea {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--dark-theme-border);
+    background-color: var(--dark-theme-bg); /* Changed from --dark-theme-card-bg for darker fields */
+    color: var(--dark-theme-text-primary);
+    font-family: var(--font-primary);
+    font-size: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    box-sizing: border-box;
+}
+
+#contact-form input[type="text"]:focus,
+#contact-form input[type="email"]:focus,
+#contact-form textarea:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px hsla(var(--accent-color-hsl), 0.3); /* Use HSL for transparency with accent */
+    outline: none;
+}
+
+#contact-form textarea {
+    resize: vertical; /* Allow vertical resizing */
+    min-height: 120px;
+}
+
+#contact-form .form-submit-button {
+    padding: 0.85rem 1.75rem;
+    font-size: 1rem;
+    width: 100%; /* Make button full width of its column */
+}
+
+/* Contact Details List */
+.contact-details-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 2rem 0; /* Adjusted bottom margin */
+}
+
+.contact-details-list li {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1.25rem;
+    font-size: 1rem;
+    color: var(--dark-theme-text-primary);
+}
+
+.contact-details-list li .contact-info-icon {
+    width: 22px; /* Slightly smaller */
+    height: 22px;
+    margin-right: 1rem;
+    color: var(--accent-color); /* Icon color */
+}
+
+.contact-details-list li a {
+    color: var(--dark-theme-text-primary);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.contact-details-list li a:hover {
+    color: var(--accent-color);
+}
+
+/* Connect with Me Section */
+.connect-title {
+    margin-top: 2rem; /* Adjusted top margin */
+    margin-bottom: 1rem; /* Added bottom margin */
+}
+
+.contact-social-links {
+    display: flex;
+    gap: 1.5rem; /* Space between social icons */
+}
+
+.contact-social-links .social-icon-link svg {
+    width: 28px; /* Match screenshot */
+    height: 28px;
+    color: var(--dark-theme-text-secondary);
+    transition: color 0.3s ease;
+}
+
+.contact-social-links .social-icon-link:hover svg {
+    color: var(--accent-color);
+}
+
+/* Responsive adjustments for Contact Page */
+@media (max-width: 768px) { /* Mobile */
+    .contact-layout {
+        flex-direction: column; /* Stack columns on mobile */
+        gap: 2rem;
+    }
+    .contact-form-column, .contact-info-column {
+        flex-basis: 100%; /* Make columns full width when stacked */
+    }
+    .contact-section-title {
+        text-align: center; /* Center titles on mobile */
+    }
+    .contact-info-intro, .contact-details-list, .contact-social-links {
+        text-align: center; /* Center align list items and social links container */
+    }
+    .contact-details-list li {
+        justify-content: center; /* Center individual list items */
+    }
+    .contact-social-links {
+        justify-content: center; /* Center social icons */
+    }
+    #contact-form .form-submit-button {
+        width: auto; /* Allow button to size to content on mobile, or keep 100% if preferred */
+        display: block;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .contact-section-title.form-title {
+        text-align: center;
+    }
+    .contact-section-title.info-title {
+        text-align: center; /* Titles in info column centered on mobile */
+    }
+    .contact-info-intro, .contact-details-list, .contact-social-links {
+        text-align: center; /* Center align list items and social links container */
+    }
+    .contact-details-list li {
+        justify-content: center; /* Center individual list items */
+    }
 } 
