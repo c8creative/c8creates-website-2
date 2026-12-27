@@ -25,6 +25,11 @@ jobs:
           mkdir site
           cp -r *.html style.css assets js fonts site/
           touch site/.nojekyll
+      - name: Label the styles and scripts with this release, so browsers never mix old and new files
+        run: |
+          v=${GITHUB_SHA::7}
+          sed -i -E "s#(href=\"/?style\.css)\"#\1?v=$v\"#; s#(src=\"/?js/[a-z-]+\.js)\"#\1?v=$v\"#" site/*.html
+          grep -ho 'style\.css[^"]*\|js/[^"]*' site/*.html | sort | uniq -c
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
