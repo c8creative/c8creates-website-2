@@ -1321,6 +1321,7 @@ html {
 .work-text p { margin: 0 0 1rem; line-height: 1.65; }
 .work-text .work-kind { margin-bottom: 0.35rem; font-size: 0.9rem; font-weight: 600; color: var(--accent-color); }
 .work-title { text-align: left; margin: 0 0 0.75rem; font-size: 2rem; line-height: 1.2; }
+.work-soon { display: inline-block; margin-left: 0.4rem; padding: 0.2rem 0.7rem; border-radius: 999px; font-size: 0.875rem; font-weight: 600; line-height: 1.4; letter-spacing: 0; vertical-align: middle; white-space: nowrap; color: #fff; background: #4a3cb0; }
 .work-points { margin: 0 0 1.5rem; padding: 0; list-style: none; display: grid; gap: 0.6rem; line-height: 1.55; color: var(--dark-theme-text-secondary); }
 .work-points b { color: var(--dark-theme-text-primary); }
 .work-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
