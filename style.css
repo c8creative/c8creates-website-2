@@ -241,6 +241,7 @@ img {
 
 /* Hero Section: the headline beside a turning hypercube (js/hypercube.js) */
 .hero {
+    position: relative;
     overflow: hidden;
     color: var(--dark-theme-text-primary);
     padding: 1.5rem 0 4rem;
@@ -248,7 +249,10 @@ img {
     clip-path: polygon(0 0, 100% 0, 100% 94%, 0 100%);
 }
 
+.stars { position: absolute; inset: 0; width: 100%; height: 100%; }
+
 .hero-layout {
+    position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
     align-items: center;
@@ -284,13 +288,9 @@ img {
 
 .cube { margin: 0; }
 .cube canvas { display: block; width: 108%; margin: 0 -4%; aspect-ratio: 1; }
-.cube figcaption { display: flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 44px; font-size: 0.875rem; color: #b9b3ee; }
-.cube button { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
-.cube button[hidden] { display: none; }
-.cube button:hover { color: #fff; background: hsla(0, 0%, 100%, 0.1); }
-.cube button:focus-visible { outline: 2px solid #fff; }
-.cube .i-pause, .cube.playing .i-play { display: none; }
-.cube.playing .i-pause { display: inline; }
+.cube figcaption { text-align: center; line-height: 1.5; color: #dedbf5; }
+.cube q { quotes: "\201C" "\201D"; font-size: 1.05rem; }
+.cube cite { display: block; font-size: 0.875rem; font-style: normal; color: #a9a2e6; }
 
 @media (max-width: 860px) {
     .hero { padding: 2rem 0 3.5rem; clip-path: polygon(0 0, 100% 0, 100% 97%, 0 100%); }

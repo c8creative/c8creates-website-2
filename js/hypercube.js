@@ -4,7 +4,7 @@
 (() => {
   const fig = document.querySelector('.cube'), cv = fig && fig.querySelector('canvas'), g = cv && cv.getContext('2d');
   if (!g) return;
-  const btn = fig.querySelector('button');
+  const hero = fig.closest('.hero'), sky = hero.querySelector('.stars'), k = sky.getContext('2d');
   const FOLD = 9;            // seconds for one fold
   const EYE4 = 3.1, EYE3 = 7; // how strong the perspective is in 4D and in 3D
   const TONES = [[158, 150, 240], [104, 92, 200], [52, 34, 150]]; // the logo's three shades, lifted to glow on indigo
@@ -24,6 +24,7 @@
   const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
   const hue = w => w > .5 ? mix(MID, NEAR, (w - .5) * 2) : mix(FAR, MID, w * 2);
   const spin = (p, a, b, t) => { const c = Math.cos(t), s = Math.sin(t), x = p[a], y = p[b]; p[a] = x * c - y * s; p[b] = x * s + y * c };
+  const ease = u => u - .82 * Math.sin(2 * Math.PI * u) / (2 * Math.PI); // slow near the logo shape, quicker between
   // where every corner stands at the start of each fold, until the whole sequence comes back around
   const START = [V];
   do for (const [a, b, c, d] of TURNS) START.push(START[START.length - 1].map(v => { const p = v.slice(); spin(p, a, b, Math.PI / 2); spin(p, c, d, Math.PI / 2); return p.map(Math.round) }));
@@ -32,7 +33,7 @@
 
   const corners = (time, tx, ty) => {
     const n = Math.floor(time / FOLD), u = time / FOLD - n;
-    const angle = Math.PI / 2 * (u - .82 * Math.sin(2 * Math.PI * u) / (2 * Math.PI)); // slow near the logo shape, quicker between
+    const angle = Math.PI / 2 * ease(u);
     const N = START.length, f = ((n % N) + N) % N, [a, b, c, d] = TURNS[f % 3];
     return START[f].map(v => {
       const p = v.slice(); spin(p, a, b, angle); spin(p, c, d, angle);
@@ -49,7 +50,38 @@
 
   let size = 0, dpr = 1, time = 0, last = 0, running = false, visible = true, raf = 0, px = 0, py = 0, tx = 0, ty = 0;
 
+  // the stars: a ball of points around the cube, turning about one tilted axis. The same seed every visit
+  let seed = 8; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const STARS = [...Array(1700)].map(() => {
+    const z = rnd() * 2 - 1, a = rnd() * 2 * Math.PI, r = Math.cbrt(rnd()), q = Math.sqrt(1 - z * z), big = rnd() ** 7, c = rnd();
+    return { x: r * q * Math.cos(a), y: r * q * Math.sin(a), z: r * z, big, c: c < .14 ? FAR : c < .5 ? MID : NEAR, beat: rnd() * 6.3, pace: .5 + rnd() * 1.3 };
+  });
+  const AX = [.2, .8, .57], AL = Math.hypot(...AX), [ax, ay, az] = AX.map(v => v / AL);
+  let W = 0, H = 0, cx = 0, cy = 0;
+  const drawStars = () => {
+    const n = Math.floor(time / FOLD), turn = time * .016 + .25 * (n + ease(time / FOLD - n)); // they surge a little with each fold
+    const c = Math.cos(turn), s = Math.sin(turn), o = 1 - c, R = Math.max(W, H) * .95, wide = W > 860;
+    k.setTransform(dpr, 0, 0, dpr, 0, 0); k.clearRect(0, 0, W, H); k.globalCompositeOperation = 'lighter';
+    for (let i = 0, count = wide ? 1700 : 850; i < count; i++) {
+      const p = STARS[i], d = (ax * p.x + ay * p.y + az * p.z) * o;
+      const v = [p.x * c + (ay * p.z - az * p.y) * s + ax * d, p.y * c + (az * p.x - ax * p.z) * s + ay * d, p.z * c + (ax * p.y - ay * p.x) * s + az * d];
+      spin(v, 0, 2, tx * .5); spin(v, 1, 2, ty * .5);
+      const near = 1.7 / (1.7 - v[2]), x = cx + v[0] * near * R, y = cy + v[1] * near * R;
+      if (x < -20 || y < -20 || x > W + 20 || y > H + 20) continue;
+      const depth = (v[2] + 1) / 2, away = Math.hypot(x - cx, y - cy) / (wide ? W * .6 : H * .62);
+      const calm = 1 - .72 * Math.min(1, Math.max(0, away - .35) / .55);            // quieter behind the words
+      const a = (.34 + .66 * depth) * calm * (.78 + .22 * Math.sin(time * p.pace + p.beat)), r = (.42 + .72 * depth + 1.4 * p.big) * (.8 + .25 * near);
+      if (p.big > .3) {
+        const l = k.createRadialGradient(x, y, 0, x, y, r * 6); l.addColorStop(0, `rgba(${p.c},${(.4 * a).toFixed(3)})`); l.addColorStop(1, `rgba(${p.c},0)`);
+        k.fillStyle = l; k.fillRect(x - r * 6, y - r * 6, r * 12, r * 12);
+      }
+      k.fillStyle = `rgba(${p.c},${a.toFixed(3)})`; k.beginPath(); k.arc(x, y, r, 0, 7); k.fill();
+    }
+  };
+
   const draw = () => {
+    if (!size) return;
+    drawStars();
     const R = size * .465 / reach, mid = size / 2;
     const lean = [.13 * Math.sin(time * .31) + tx, .1 * Math.cos(time * .23) - .02 + ty];
     const P = corners(time, ...lean), near = p => Math.min(1, Math.max(0, (p.w + 1.45) / 2.9)), front = z => Math.min(1, Math.max(0, (z + 2.6) / 5.2));
@@ -103,16 +135,18 @@
     draw(); raf = requestAnimationFrame(tick);
   };
   const go = () => { if (running && visible && !raf) { last = performance.now(); raf = requestAnimationFrame(tick) } };
-  const set = on => {
-    running = on; fig.classList.toggle('playing', on);
-    btn.setAttribute('aria-label', on ? 'Pause the animation' : 'Play the animation'); go();
-  };
+  const set = on => { running = on; go() };
 
-  new ResizeObserver(() => { size = cv.clientWidth; dpr = Math.min(2, devicePixelRatio || 1); cv.width = cv.height = Math.round(size * dpr); draw() }).observe(cv);
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; go() }).observe(cv);
+  const fit = () => {
+    dpr = Math.min(2, devicePixelRatio || 1); size = cv.clientWidth; W = hero.clientWidth; H = hero.clientHeight;
+    const a = cv.getBoundingClientRect(), b = hero.getBoundingClientRect(); cx = a.left - b.left + size / 2; cy = a.top - b.top + size / 2;
+    cv.width = cv.height = Math.round(size * dpr); sky.width = Math.round(W * dpr); sky.height = Math.round(H * dpr); draw();
+  };
+  const ro = new ResizeObserver(fit); ro.observe(cv); ro.observe(hero);
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; go() }).observe(hero);
   // the view leans a little toward the mouse
-  if (matchMedia('(hover: hover)').matches) fig.closest('.hero').addEventListener('pointermove', e => { px = (e.clientX / innerWidth - .5) * .5; py = (e.clientY / innerHeight - .5) * .35 });
-  btn.hidden = false; btn.onclick = () => set(!running);
+  if (matchMedia('(hover: hover)').matches) hero.addEventListener('pointermove', e => { px = (e.clientX / innerWidth - .5) * .5; py = (e.clientY / innerHeight - .5) * .35 });
+  // people who ask their device for less motion get a still picture
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   time = calm ? FOLD * .3 : 0; set(!calm);
   window.c8cube = { at(t) { set(false); time = t; draw() } }; // for taking still pictures
