@@ -11,15 +11,15 @@
     <meta property="og:url" content="https://c8creates.com/contact.html"/>
     <meta property="og:site_name" content="C8 Portfolio"/>
     <meta property="og:locale" content="en_US"/>
-    <meta property="og:image" content="assets/og-image.png"/>
+    <meta property="og:image" content="https://c8creates.com/assets/og-image.png"/>
     <meta property="og:image:width" content="1200"/>
     <meta property="og:image:height" content="630"/>
     <meta property="og:type" content="website"/>
     <meta name="twitter:card" content="summary_large_image"/>
     <meta name="twitter:title" content="Contact Me - C8 Portfolio"/>
     <meta name="twitter:description" content="Get in touch with Josh G for UX design and development projects."/>
-    <meta name="twitter:image" content="assets/og-image.png"/>
-    <link rel="icon" href="favicon.ico" type="image/x-icon" sizes="16x16"/>
+    <meta name="twitter:image" content="https://c8creates.com/assets/og-image.png"/>
+    <link rel="icon" href="/assets/favicon.ico" type="image/x-icon" sizes="16x16"/>
 </head>
 <body class="antialiased">
     <header class="site-header">
@@ -57,7 +57,7 @@
                     <div class="contact-form-column">
                         <div class="contact-form-wrapper">
                             <h2 class="contact-section-title form-title">Send a Message</h2>
-                            <form id="contact-form" action="send_email.php" method="POST">
+                            <form id="contact-form" action="mailto:josh@c8creates.com" method="POST" enctype="text/plain">
                                 <div class="form-group">
                                     <label for="name">Name</label>
                                     <input type="text" id="name" name="name" placeholder="Your Name" required>
@@ -74,8 +74,8 @@
                                     <label for="message">Message</label>
                                     <textarea id="message" name="message" rows="5" placeholder="Tell me about your project or question..." required></textarea>
                                 </div>
-                                <input type="hidden" name="sendflag" value="send">
-                                <button type="submit" class="btn btn-primary form-submit-button">Send Message</button>
+                                <button type="submit" class="btn btn-primary form-submit-button">Continue in your email app</button>
+                                <p class="form-note">This opens your email app with the message filled in, ready to send.</p>
                             </form>
                         </div>
                     </div>
@@ -123,10 +123,18 @@
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-icon footer-icon"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>
                 </a>
             </div>
-            <div class="copyright-text">© 2025 c8 creative. All rights reserved.</div>
+            <div class="copyright-text">© 2026 c8 creative. All rights reserved.</div>
         </div>
     </footer>
     <script>
+        // GitHub Pages can't send email, so the form hands the message to the visitor's own email app
+        document.getElementById('contact-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const v = (id) => document.getElementById(id).value.trim();
+            const body = v('message') + '\n\n' + v('name') + '\n' + v('email');
+            location.href = 'mailto:josh@c8creates.com?subject=' + encodeURIComponent(v('subject')) + '&body=' + encodeURIComponent(body);
+        });
+
         const menuToggle = document.querySelector('.mobile-menu-toggle button');
         const mainNav = document.getElementById('main-navigation');
 

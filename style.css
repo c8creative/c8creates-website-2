@@ -1,4 +1,9 @@
-@import url('https://fonts.googleapis.com/css2?family=Geist+Sans:wght@400;700&display=swap'); /* Assuming Geist Sans is available via Google Fonts or similar, or we have local files */
+@font-face {
+    font-family: 'Geist Sans';
+    src: url('fonts/geist-latin-wght-normal.woff2') format('woff2');
+    font-weight: 100 900;
+    font-display: swap;
+}
 
 :root {
     /* Colors from c8-website-original/src/app/globals.css (Dark Theme) */
@@ -177,6 +182,14 @@ img {
     border: none;
     cursor: pointer;
     padding: 0.5rem;
+}
+
+.mobile-menu-toggle button {
+    display: block;
+    padding: 0.5rem;
+    background: none; /* the icon is white, so the browser's light button color hid it */
+    border: none;
+    cursor: pointer;
 }
 
 .mobile-menu-toggle svg {
@@ -1191,6 +1204,13 @@ html {
     padding: 0.85rem 1.75rem;
     font-size: 1rem;
     width: 100%; /* Make button full width of its column */
+}
+
+.form-note {
+    margin-top: 0.75rem;
+    font-size: 0.875rem;
+    text-align: center;
+    color: var(--dark-theme-text-secondary);
 }
 
 /* Contact Details List */
