@@ -1307,3 +1307,25 @@ html {
         justify-content: center; /* Center individual list items */
     }
 } 
+
+/* Projects: a picture beside what it is and what I did */
+.work-list { display: grid; gap: 4.5rem; }
+.work { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 3rem; align-items: center; }
+.work-picture { display: block; border-radius: 0.75rem; overflow: hidden; border: 1px solid var(--dark-theme-border); }
+.work-picture img { display: block; width: 100%; height: auto; transition: transform 0.4s ease; }
+.work-picture:hover img { transform: scale(1.02); }
+.work-text p { margin: 0 0 1rem; line-height: 1.65; }
+.work-text .work-kind { margin-bottom: 0.35rem; font-size: 0.9rem; font-weight: 600; color: var(--accent-color); }
+.work-title { text-align: left; margin: 0 0 0.75rem; font-size: 2rem; line-height: 1.2; }
+.work-points { margin: 0 0 1.5rem; padding: 0; list-style: none; display: grid; gap: 0.6rem; line-height: 1.55; color: var(--dark-theme-text-secondary); }
+.work-points b { color: var(--dark-theme-text-primary); }
+.work-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.work-actions .btn { margin: 0; }
+.work-more { margin: 2.5rem 0 0; text-align: center; }
+.work-more a { color: var(--accent-color); font-weight: 600; }
+.work-more a:hover { text-decoration: underline; }
+@media (max-width: 860px) {
+    .work { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+    .work-list { gap: 3.5rem; }
+}
+@media (prefers-reduced-motion: reduce) { .work-picture img { transition: none; } .work-picture:hover img { transform: none; } }

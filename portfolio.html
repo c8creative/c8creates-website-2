@@ -3,21 +3,21 @@
 <head>
     <meta charSet="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
-    <title>Portfolio - C8 Portfolio</title>
-    <meta name="description" content="Portfolio of Josh G (C8 Portfolio), showcasing UX Architect and Designer projects."/>
+    <title>Portfolio - c8 creative</title>
+    <meta name="description" content="Products designed and built by Josh G, including Homebase and Zenmark."/>
     <link rel="stylesheet" href="style.css"/>
-    <meta property="og:title" content="Portfolio - C8 Portfolio"/>
-    <meta property="og:description" content="Showcasing UX Architect and Designer projects."/>
+    <meta property="og:title" content="Portfolio - c8 creative"/>
+    <meta property="og:description" content="Products designed and built by Josh G, including Homebase and Zenmark."/>
     <meta property="og:url" content="https://c8creates.com/portfolio.html"/>
-    <meta property="og:site_name" content="C8 Portfolio"/>
+    <meta property="og:site_name" content="c8 creative"/>
     <meta property="og:locale" content="en_US"/>
     <meta property="og:image" content="https://c8creates.com/assets/og-image.png"/>
     <meta property="og:image:width" content="1200"/>
     <meta property="og:image:height" content="630"/>
     <meta property="og:type" content="website"/>
     <meta name="twitter:card" content="summary_large_image"/>
-    <meta name="twitter:title" content="Portfolio - C8 Portfolio"/>
-    <meta name="twitter:description" content="Showcasing UX Architect and Designer projects."/>
+    <meta name="twitter:title" content="Portfolio - c8 creative"/>
+    <meta name="twitter:description" content="Products designed and built by Josh G, including Homebase and Zenmark."/>
     <meta name="twitter:image" content="https://c8creates.com/assets/og-image.png"/>
     <link rel="icon" href="/assets/favicon.ico" type="image/x-icon" sizes="16x16"/>
 </head>
@@ -47,39 +47,45 @@
         <section class="page-header-section">
             <div class="container">
                 <h1 class="page-title">My Work</h1>
-                <p class="page-subtitle">Here's a selection of projects I've had the pleasure of working on. Explore my capabilities in web development and UX design.</p>
+                <p class="page-subtitle">Products I've designed and built, from first idea to working app.</p>
             </div>
         </section>
         
         <section id="portfolio-page-content" class="pb-16">
             <div class="container">
-                <div class="portfolio-grid">
-                    <div class="portfolio-card">
-                        <img src="assets/zenmark-project-thumbnail.png" alt="Zenmark Application Thumbnail" class="portfolio-thumbnail"/>
-                        <div class="portfolio-card-content">
-                            <h3 class="portfolio-title">Zenmark App: A new kind of bookmark manager.</h3>
-                            <p class="portfolio-description">A web-based bookmark manager for importing, organizing, and exporting Chrome/Edge bookmarks. Built with React, TypeScript, and Tailwind CSS, utilizing IndexedDB for client-side persistence.</p>
-                            <div class="portfolio-card-actions">
-                                <a href="https://github.com/c8creative/zenmark" class="btn btn-primary-card-action" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
-                            </div>
+                <div class="work-list">
+                <article class="work">
+                    <a class="work-picture" href="https://homebasemoney.app" target="_blank" rel="noopener noreferrer"><img src="assets/homebase.webp" alt="Homebase on a computer and a phone, showing a month of spending." width="1500" height="975"/></a>
+                    <div class="work-text">
+                        <p class="work-kind">Personal finance web app</p>
+                        <h3 class="work-title">Homebase</h3>
+                        <p>Homebase answers one question: where did my money go? You start with the whole month and follow it down to a single purchase, then decide what to change.</p>
+                        <ul class="work-points">
+                            <li><b>My part:</b> product idea, UX, visual design, design system and testing, built with AI coding tools.</li>
+                            <li><b>Private by design:</b> there's no Homebase server. Your data stays in your browser or your own Google Drive.</li>
+                            <li><b>Made for every screen:</b> phone, tablet and desktop, with eight themes in light and dark.</li>
+                        </ul>
+                        <div class="work-actions">
+                            <a href="https://homebasemoney.app" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Visit Homebase</a>
+                            <a href="https://c8creative.github.io/Homebase/?demo&amp;tour&amp;theme=light&amp;style=classic" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Try the demo</a>
                         </div>
                     </div>
-                    <div class="portfolio-card">
-                        <img src="assets/abstract-1.png" alt="Project Alpha Thumbnail" class="portfolio-thumbnail"/>
-                        <div class="portfolio-card-content">
-                            <h3 class="portfolio-title">Coming Soon</h3>
-                            <p class="portfolio-description">More exciting projects are on the way. Stay tuned for updates!</p>
+                </article>
+                <article class="work">
+                    <a class="work-picture" href="https://github.com/c8creative/zenmark" target="_blank" rel="noopener noreferrer"><img src="assets/zenmark.webp" alt="Zenmark, with bookmark folders on the left and the bookmarks in one folder on the right." width="1500" height="975" loading="lazy"/></a>
+                    <div class="work-text">
+                        <p class="work-kind">Bookmark manager</p>
+                        <h3 class="work-title">Zenmark</h3>
+                        <p>Years of saved links, sorted out in one place. Bring in your Chrome or Edge bookmarks, search them, tidy them into folders and export them back to your browser.</p>
+                        <ul class="work-points">
+                            <li><b>Built with:</b> React, TypeScript and Tailwind CSS.</li>
+                            <li><b>No account needed:</b> your bookmarks are saved in your own browser.</li>
+                        </ul>
+                        <div class="work-actions">
+                            <a href="https://github.com/c8creative/zenmark" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">View the code</a>
                         </div>
                     </div>
-                    <div class="portfolio-card">
-                        <img src="assets/abstract-2.png" alt="Project Beta Thumbnail" class="portfolio-thumbnail"/>
-                        <div class="portfolio-card-content">
-                            <h3 class="portfolio-title">Coming Soon</h3>
-                            <p class="portfolio-description">Details about this new project will be available shortly.</p>
-                        </div>
-                    </div>
-                    <!-- Add more portfolio cards as needed -->
-                    <p class="text-center text-muted-foreground" style="min-height: 100px; display:none;">More portfolio items coming soon. Case studies will be linked from each item.</p> <!-- Hidden for now -->
+                </article>
                 </div>
             </div>
         </section>
@@ -97,7 +103,7 @@
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-icon footer-icon"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>
                 </a>
             </div>
-            <div class="copyright-text">© 2026 C8 Portfolio. All rights reserved.</div>
+            <div class="copyright-text">© 2026 c8 creative. All rights reserved.</div>
         </div>
     </footer>
     <script>
