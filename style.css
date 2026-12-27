@@ -239,57 +239,64 @@ img {
     border-radius: var(--radius);
 }
 
-/* Hero Section */
+/* Hero Section: the headline beside a turning hypercube (js/hypercube.js) */
 .hero {
-    position: relative; /* For finisher-header canvas positioning */
-    overflow: hidden; /* To contain the animation */
-    color: var(--dark-theme-text-primary); /* Ensuring text is light */
-    padding: 60px 0;
-    text-align: center;
-    clip-path: polygon(0 0, 100% 0, 100% 92%, 0 100%); /* Skew bottom edge: right side is 8% shorter */
+    overflow: hidden;
+    color: var(--dark-theme-text-primary);
+    padding: 1.5rem 0 4rem;
+    background: radial-gradient(60rem 42rem at 78% 42%, #33228f 0%, #20136b 38%, #140c47 70%, #100a3a 100%);
+    clip-path: polygon(0 0, 100% 0, 100% 94%, 0 100%);
 }
 
-.hero-content {
-    max-width: 800px;
+.hero-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+    align-items: center;
+    gap: 2rem;
 }
 
-.hero-eyebrow {
-    display: inline-block;
-    background-color: var(--accent-color); /* Using accent color as per original site */
-    color: var(--dark-theme-bg); /* Text color that contrasts with accent */
-    padding: 0.35rem 0.75rem;
-    border-radius: 9999px; /* pill shape */
-    font-size: 0.75rem; /* Small text */
-    font-weight: 600; /* Semibold */
-    margin-bottom: 1rem; /* Space below it */
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-}
-
-.hero-subtitle {
-    font-size: 1.2em;
-    font-weight: bold;
-    color: var(--accent-color); /* This is #8F89CC (Lavender/Teal from blueprint) */
-    margin-bottom: 0.5em;
+.hero-name {
+    margin: 0 0 0.75rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #b9b3ee;
 }
 
 .hero-title {
-    font-size: 3.5em; /* Slightly increased from 3em */
-    font-weight: 800; /* Extra bold for impact, if Geist Sans supports it, else 700 */
-    background: linear-gradient(120deg, hsl(0, 0%, 100%) 30%, hsl(244, 37%, 80%) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent; /* Fallback for browsers that don't support background-clip: text */
-    margin-bottom: 0.5em;
-    line-height: 1.2;
-    text-shadow: 0px 2px 4px hsla(0, 0%, 0%, 0.2); /* Subtle shadow */
+    margin: 0 0 1.25rem;
+    font-size: clamp(2.3rem, 4.6vw, 3.55rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    text-align: left;
 }
+.hero-title span { display: block; }
 
 .hero-description {
-    font-size: 1.1em;
-    color: hsl(0, 0%, 90%); /* A slightly off-white for hero paragraph */
-    margin-bottom: 30px;
+    max-width: 32rem;
+    margin: 0 0 1.75rem;
+    font-size: 1.125rem;
+    color: #dedbf5;
+}
+
+.hero-cta-buttons { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.hero-cta-buttons .btn { margin: 0; }
+
+.cube { margin: 0; }
+.cube canvas { display: block; width: 108%; margin: 0 -4%; aspect-ratio: 1; }
+.cube figcaption { display: flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 44px; font-size: 0.875rem; color: #b9b3ee; }
+.cube button { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+.cube button[hidden] { display: none; }
+.cube button:hover { color: #fff; background: hsla(0, 0%, 100%, 0.1); }
+.cube button:focus-visible { outline: 2px solid #fff; }
+.cube .i-pause, .cube.playing .i-play { display: none; }
+.cube.playing .i-pause { display: inline; }
+
+@media (max-width: 860px) {
+    .hero { padding: 2rem 0 3.5rem; clip-path: polygon(0 0, 100% 0, 100% 97%, 0 100%); }
+    .hero-layout { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+    .hero-title { font-size: clamp(1.85rem, 9.4vw, 3.55rem); }
+    .cube { width: min(100%, 26rem); margin: 0 auto; }
 }
 
 /* CTA Buttons (General) */
@@ -549,9 +556,6 @@ img {
         margin-left: auto; /* Push it to the right */
     }
 
-    .hero-title {
-        font-size: 2.2em;
-    }
     .skills-grid, .toolkit-grid {
         grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); /* Smaller cards on mobile */
         gap: 15px;
